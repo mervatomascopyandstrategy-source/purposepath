@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PurposePath Media — Instagram & Email Marketing for Christian Coaches</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FDF9F4;
+    --sand: #E8DDD0;
+    --clay: #C4A882;
+    --terracotta: #B5714A;
+    --bark: #7A5C3E;
+    --forest: #3D5A47;
+    --deep: #2A3D2F;
+    --text: #3C2F24;
+    --muted: #8C7B6B;
+    --light-muted: #B5A898;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,168,130,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600;
+    color: var(--bark);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--terracotta); }
+  .nav-cta {
+    background: var(--forest);
+    color: var(--cream);
+    padding: 11px 28px;
+    border-radius: 2px;
+    font-size: 13px; font-weight: 400;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+  }
+  .nav-cta:hover { background: var(--deep); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 140px 48px 100px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--warm-white) 0%, var(--cream) 60%, #F0EAE0 100%);
+  }
+  .hero-cross {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.045;
+    font-size: 480px;
+    line-height: 1;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--bark);
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-circle {
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(181,113,74,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 720px; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 400;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 36px;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--clay);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 6vw, 82px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--terracotta); }
+  .hero h1 strong { font-weight: 600; }
+  .hero-sub {
+    font-size: 17px; font-weight: 300;
+    line-height: 1.85;
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 52px;
+    opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--forest);
+    color: var(--cream);
+    padding: 16px 40px;
+    border-radius: 2px;
+    font-size: 14px; font-weight: 400;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: var(--deep); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(42,61,47,0.15); }
+  .btn-ghost {
+    border: 1px solid var(--clay);
+    color: var(--bark);
+    padding: 16px 40px;
+    border-radius: 2px;
+    font-size: 14px; font-weight: 400;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--bark); background: rgba(122,92,62,0.05); }
+
+  /* SCRIPTURE BANNER */
+  .scripture {
+    background: var(--forest);
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .scripture::before {
+    content: '❝';
+    position: absolute;
+    left: 48px; top: 20px;
+    font-size: 80px;
+    color: rgba(250,247,242,0.08);
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+  }
+  .scripture-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto 16px;
+    opacity: 0.92;
+  }
+  .scripture-ref {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--clay);
+    font-weight: 400;
+  }
+
+  /* PAIN SECTION */
+  .pain {
+    padding: 100px 48px;
+    max-width: 960px; margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--clay), transparent);
+    max-width: 60px;
+  }
+  .pain h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400; line-height: 1.25;
+    color: var(--text); margin-bottom: 24px;
+  }
+  .pain h2 em { font-style: italic; color: var(--terracotta); }
+  .pain-intro {
+    font-size: 17px; font-weight: 300; line-height: 1.85;
+    color: var(--muted); max-width: 620px;
+    margin-bottom: 60px;
+  }
+  .pain-intro strong { color: var(--text); font-weight: 500; }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--sand);
+    border: 1px solid var(--sand);
+  }
+  .pain-item {
+    background: var(--warm-white);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+  .pain-item:hover { background: #F5EEE4; }
+  .pain-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300;
+    color: var(--clay); opacity: 0.5;
+    line-height: 1; margin-bottom: 16px;
+  }
+  .pain-item h4 { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 10px; letter-spacing: 0.02em; }
+  .pain-item p { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sand), transparent);
+    margin: 0 48px;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 100px 48px;
+    max-width: 960px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400; line-height: 1.2;
+    color: var(--text); margin-bottom: 28px;
+  }
+  .about-left h2 em { font-style: italic; color: var(--terracotta); }
+  .about-left p {
+    font-size: 16px; font-weight: 300; line-height: 1.9;
+    color: var(--muted); margin-bottom: 20px;
+  }
+  .about-left p strong { color: var(--text); font-weight: 500; }
+  .about-right {
+    background: linear-gradient(135deg, #EDE3D8 0%, #E0D4C3 100%);
+    padding: 48px 40px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-right::before {
+    content: '✝';
+    position: absolute;
+    right: -20px; bottom: -20px;
+    font-size: 180px;
+    color: rgba(122,92,62,0.06);
+    line-height: 1;
+  }
+  .about-right blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--bark);
+    position: relative; z-index: 1;
+    margin-bottom: 24px;
+  }
+  .about-right cite {
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--terracotta);
+    font-style: normal;
+  }
+
+  /* PACKAGES */
+  .packages {
+    padding: 100px 48px;
+    background: linear-gradient(160deg, #F0EAE0 0%, var(--cream) 100%);
+    scroll-margin-top: 80px;
+  }
+  .packages-header { text-align: center; margin-bottom: 64px; }
+  .packages-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400; color: var(--text);
+    margin-bottom: 16px;
+  }
+  .packages-header h2 em { font-style: italic; color: var(--terracotta); }
+  .packages-header p {
+    font-size: 16px; font-weight: 300; color: var(--muted);
+    max-width: 520px; margin: 0 auto; line-height: 1.8;
+  }
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1060px; margin: 0 auto;
+  }
+  .package-card {
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    padding: 48px 36px;
+    position: relative;
+    transition: all 0.25s;
+  }
+  .package-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(122,92,62,0.1); }
+  .package-card.featured {
+    background: var(--forest);
+    border-color: var(--forest);
+  }
+  .package-badge {
+    position: absolute; top: -1px; right: 32px;
+    background: var(--terracotta);
+    color: var(--cream);
+    font-size: 10px; font-weight: 400;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 6px 14px;
+  }
+  .package-icon { font-size: 28px; margin-bottom: 20px; }
+  .package-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 600;
+    color: var(--text); margin-bottom: 8px;
+  }
+  .package-card.featured .package-name { color: var(--cream); }
+  .package-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300;
+    color: var(--terracotta);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .package-card.featured .package-price { color: var(--clay); }
+  .package-period {
+    font-size: 12px; font-weight: 400; letter-spacing: 0.1em;
+    color: var(--muted); text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .package-card.featured .package-period { color: rgba(250,247,242,0.5); }
+  .package-divider {
+    height: 1px;
+    background: var(--sand);
+    margin-bottom: 28px;
+  }
+  .package-card.featured .package-divider { background: rgba(250,247,242,0.15); }
+  .package-features { list-style: none; margin-bottom: 36px; }
+  .package-features li {
+    font-size: 14px; font-weight: 300;
+    color: var(--muted);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(196,168,130,0.15);
+    display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.5;
+  }
+  .package-card.featured .package-features li { color: rgba(250,247,242,0.7); border-color: rgba(250,247,242,0.08); }
+  .package-features li::before {
+    content: '✦';
+    color: var(--clay); font-size: 10px;
+    flex-shrink: 0; margin-top: 3px;
+  }
+  .package-card.featured .package-features li::before { color: var(--clay); }
+  .package-cta {
+    display: block;
+    text-align: center;
+    background: var(--forest);
+    color: var(--cream);
+    padding: 14px 28px;
+    border-radius: 2px;
+    font-size: 13px; font-weight: 400;
+    text-decoration: none;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.25s;
+  }
+  .package-cta:hover { background: var(--deep); }
+  .package-card.featured .package-cta {
+    background: var(--terracotta);
+    color: var(--cream);
+  }
+  .package-card.featured .package-cta:hover { background: #A05F3A; }
+
+  /* HOW IT WORKS */
+  .how {
+    padding: 100px 48px;
+    max-width: 900px; margin: 0 auto;
+  }
+  .how-header { text-align: center; margin-bottom: 72px; }
+  .how-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400; color: var(--text);
+    margin-bottom: 16px;
+  }
+  .how-header h2 em { font-style: italic; color: var(--terracotta); }
+  .how-header p { font-size: 16px; font-weight: 300; color: var(--muted); line-height: 1.8; max-width: 500px; margin: 0 auto; }
+  .steps { display: flex; flex-direction: column; }
+  .step {
+    display: grid; grid-template-columns: 60px 1fr;
+    gap: 36px; padding: 44px 0;
+    border-bottom: 1px solid var(--sand);
+    align-items: start;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300;
+    color: var(--clay); opacity: 0.4;
+    line-height: 1;
+  }
+  .step-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--text); margin-bottom: 10px;
+  }
+  .step-content p {
+    font-size: 15px; font-weight: 300;
+    color: var(--muted); line-height: 1.8;
+  }
+  .step-content p strong { color: var(--text); font-weight: 500; }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    padding: 100px 48px;
+    background: #EDE3D8;
+    text-align: center;
+  }
+  .testimonial-inner { max-width: 700px; margin: 0 auto; }
+  .testimonial blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 300; font-style: italic;
+    line-height: 1.6;
+    color: var(--bark);
+    margin-bottom: 32px;
+  }
+  .testimonial cite {
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--terracotta); font-style: normal;
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 100px 48px;
+    max-width: 760px; margin: 0 auto;
+  }
+  .faq-header { text-align: center; margin-bottom: 64px; }
+  .faq-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400; color: var(--text);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--sand);
+    padding: 28px 0;
+  }
+  .faq-item h4 {
+    font-size: 16px; font-weight: 500;
+    color: var(--text); margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .faq-item p {
+    font-size: 15px; font-weight: 300;
+    color: var(--muted); line-height: 1.8;
+  }
+  .faq-item p strong { color: var(--text); font-weight: 500; }
+
+  /* CTA */
+  .cta-section {
+    padding: 120px 48px;
+    background: var(--deep);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '✝';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 600px;
+    color: rgba(250,247,242,0.02);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .cta-section .section-label { justify-content: center; }
+  .cta-section .section-label::after { display: none; }
+  .cta-section .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--clay);
+  }
+  .cta-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300; line-height: 1.2;
+    color: var(--cream);
+    max-width: 700px; margin: 20px auto 24px;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--clay); }
+  .cta-section p {
+    font-size: 16px; font-weight: 300;
+    color: rgba(250,247,242,0.55);
+    max-width: 500px; margin: 0 auto 48px;
+    line-height: 1.8;
+  }
+  .cta-section .btn-primary {
+    background: var(--terracotta);
+    font-size: 14px;
+  }
+  .cta-section .btn-primary:hover { background: #A05F3A; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    padding: 40px 48px;
+    text-align: center;
+  }
+  footer p {
+    font-size: 13px; font-weight: 300;
+    color: rgba(250,247,242,0.3);
+    letter-spacing: 0.06em;
+  }
+  footer a { color: var(--clay); text-decoration: none; }
+  footer a:hover { color: var(--cream); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .hero { padding: 120px 24px 80px; }
+    .hero-cross { display: none; }
+    .pain, .how, .faq { padding: 72px 24px; }
+    .about { padding: 72px 24px; grid-template-columns: 1fr; gap: 48px; }
+    .packages { padding: 72px 24px; }
+    .scripture { padding: 48px 24px; }
+    .testimonial { padding: 72px 24px; }
+    .cta-section { padding: 80px 24px; }
+    footer { padding: 32px 24px; }
+    .divider { margin: 0 24px; }
+    .step { grid-template-columns: 48px 1fr; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PurposePath<span> Media</span></div>
+  <a href="https://calendly.com/mervatomascopyandstrategy/15-minute-instagram-email-audit" target="_blank" class="nav-cta">Book Free Audit</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-cross">✝</div>
+  <div class="hero-circle"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">For Christian Coaches & Counselors</div>
+    <h1>Your calling deserves<br>to be <em>heard</em> by the<br><strong>people who need you.</strong></h1>
+    <p class="hero-sub">
+      You didn't step into this work for the followers or the algorithms.<br>
+      You stepped in because <strong>God put something in you that other people need.</strong><br><br>
+      But if the right people can't find you — that calling stays hidden.<br>
+      That's where I come in.
+    </p>
+    <div class="hero-btns">
+      <a href="https://calendly.com/mervatomascopyandstrategy/15-minute-instagram-email-audit" target="_blank" class="btn-primary">Book a Free 15-Min Audit</a>
+      <a href="#packages" class="btn-ghost">See Packages</a>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTURE -->
+<div class="scripture">
+  <p class="scripture-text">"Let your light shine before others, that they may see your good deeds and glorify your Father in heaven."</p>
+  <p class="scripture-ref">Matthew 5:16</p>
+</div>
+
+<!-- PAIN SECTION -->
+<section class="pain">
+  <div class="section-label">Does this sound familiar?</div>
+  <h2>You're faithful in the work.<br>But <em>visibility</em> keeps falling<br>to the bottom of the list.</h2>
+  <p class="pain-intro">
+    You're showing up for your clients. You're doing the inner work. You're carrying a message that could genuinely change lives.<br><br>
+    But somewhere between serving your clients and running your practice — <strong>consistent online presence keeps getting pushed to tomorrow.</strong>
+  </p>
+  <div class="pain-grid">
+    <div class="pain-item">
+      <div class="pain-num">01</div>
+      <h4>Instagram sits untouched for weeks</h4>
+      <p>You know you should be posting. But finding the time and knowing what to say keeps getting harder every week.</p>
+    </div>
+    <div class="pain-item">
+      <div class="pain-num">02</div>
+      <h4>Your email list is barely growing</h4>
+      <p>You have a sign-up form. But people aren't joining — and those who do rarely hear from you consistently.</p>
+    </div>
+    <div class="pain-item">
+      <div class="pain-num">03</div>
+      <h4>The right people can't find you</h4>
+      <p>Someone is searching right now for exactly what you offer. But your online presence isn't making it easy for them to say yes.</p>
+    </div>
+    <div class="pain-item">
+      <div class="pain-num">04</div>
+      <h4>Referrals keep the practice alive — but small</h4>
+      <p>Word of mouth is a blessing. But it's unpredictable. A consistent online presence creates steady, year-round lead flow.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-left">
+    <div class="section-label">Who I am</div>
+    <h2>I'm Merva —<br>a marketer who<br><em>believes in your calling.</em></h2>
+    <p>
+      I started out helping coaches find the right words. But God kept showing me something deeper — it wasn't just about copy. It was about <strong>visibility.</strong>
+    </p>
+    <p>
+      Christian coaches and counselors carrying powerful, life-changing messages — invisible online. Not because they lacked calling. But because marketing kept falling to the bottom of the list.
+    </p>
+    <p>
+      So I built a done-for-you service to fix exactly that. <strong>I handle your Instagram and email marketing</strong> so you can stay focused on what God called you to do — and trust that the right people are finding you.
+    </p>
+    <a href="https://calendly.com/mervatomascopyandstrategy/15-minute-instagram-email-audit" target="_blank" class="btn-primary" style="display:inline-block; margin-top: 16px;">Let's Talk</a>
+  </div>
+  <div class="about-right">
+    <blockquote>"Your message is too important to stay hidden. Let's make sure the people who need you can actually find you."</blockquote>
+    <cite>— Merva, PurposePath Media 🇵🇭✝️</cite>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="packages-header">
+    <div class="section-label" style="justify-content:center;">Packages</div>
+    <h2>Done-for-you marketing<br>rooted in <em>your calling.</em></h2>
+    <p>Every package includes content that reflects your values, your voice, and the people God has called you to serve.</p>
+  </div>
+  <div class="packages-grid">
+
+    <!-- Package 1 -->
+    <div class="package-card">
+      <div class="package-icon">🌱</div>
+      <div class="package-name">Visibility Starter</div>
+      <div class="package-price">$297</div>
+      <div class="package-period">per month</div>
+      <div class="package-divider"></div>
+      <ul class="package-features">
+        <li>8 Instagram posts per month</li>
+        <li>Faith-aligned captions written in your voice</li>
+        <li>Hashtag strategy for your niche</li>
+        <li>Welcome email sequence (5 emails)</li>
+        <li>Email list setup and integration</li>
+        <li>Monthly check-in call</li>
+      </ul>
+      <a href="https://calendly.com/mervatomascopyandstrategy/15-minute-instagram-email-audit" target="_blank" class="package-cta">Get Started</a>
+    </div>
+
+    <!-- Package 2 — Featured -->
+    <div class="package-card featured">
+      <div class="package-badge">Most Popular</div>
+      <div class="package-icon">✨</div>
+      <div class="package-name">Kingdom Builder</div>
+      <div class="package-price">$597</div>
+      <div class="package-period">per month</div>
+      <div class="package-divider"></div>
+      <ul class="package-features">
+        <li>12 Instagram posts per month</li>
+        <li>Instagram outreach DMs to warm prospects</li>
+        <li>Lead magnet creation and funnel setup</li>
+        <li>Bi-weekly newsletter (2x per month)</li>
+        <li>Email nurture sequence for new subscribers</li>
+        <li>Story highlights strategy</li>
+        <li>Bi-weekly check-in calls</li>
+      </ul>
+      <a href="https://calendly.com/mervatomascopyandstrategy/15-minute-instagram-email-audit" target="_blank" class="package-cta">Get Started</a>
+    </div>
+
+    <!-- Package 3 -->
+    <div class="package-card">
+      <div class="package-icon">🔥</div>
+      <div class="package-name">Full Harvest</div>
+      <div class="package-price">$997</div>
+      <div class="package-period">per month</div>
+      <div class="package-divider"></div>
+      <ul class="package-features">
+        <li>16 Instagram posts per month</li>
+        <li>Aggressive outreach and DM strategy</li>
+        <li>Complete email marketing system</li>
+        <li>Weekly newsletter</li>
+        <li>3 full email sequences</li>
+        <li>Reels scripts and content direction</li>
+        <li>Monthly strategy call</li>
+        <li>Priority response and support</li>
+      </ul>
+      <a href="https://calendly.com/mervatomascopyandstrategy/15-minute-instagram-email-audit" target="_blank" class="package-cta">Get Started</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="how-header">
+    <div class="section-label" style="justify-content:center;">The process</div>
+    <h2>Simple. Collaborative.<br><em>Rooted in your voice.</em></h2>
+    <p>You never have to wonder what's happening. Here's exactly how we work together.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h3>Free 15-Minute Audit</h3>
+        <p>We start with a quick call to look at your Instagram and email presence together. I'll show you exactly what's working, what's missing, and where the biggest opportunity is. <strong>No pressure, no pitch — just clarity.</strong></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h3>Deep Dive Into Your Audience</h3>
+        <p>Before I write a single word I research the people you're called to serve — their language, their pain, their prayers. <strong>Every piece of content starts with understanding, not guessing.</strong></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h3>Content That Sounds Like You</h3>
+        <p>I write Instagram content and emails that reflect your voice, your values, and your calling. <strong>Faith-aligned, specific, and designed to connect</strong> with the people God is sending your way.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h3>You Review, I Publish</h3>
+        <p>You approve everything before it goes out. You're always in control of your message. <strong>I do the heavy lifting — you maintain full ownership of your voice.</strong></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <h3>Regular Check-Ins & Refinement</h3>
+        <p>We meet regularly to review what's working, adjust what isn't, and keep your content aligned with where your practice is growing. <strong>This is a partnership, not a transaction.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testimonial-inner">
+    <div class="section-label" style="justify-content:center; color: var(--terracotta);">What clients say</div>
+    <blockquote>"I knew my message was powerful. I just didn't know how to get it in front of the right people consistently. Working with Merva changed that."</blockquote>
+    <cite>— Career Coach Client, PurposePath Media</cite>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-header">
+    <div class="section-label" style="justify-content:center;">Questions</div>
+    <h2>Things you might<br>be wondering</h2>
+  </div>
+  <div class="faq-item">
+    <h4>Do I need to already have a big Instagram following?</h4>
+    <p>Not at all. Whether you have 100 followers or 10,000, the work starts where you are. <strong>We build from your current foundation</strong> — not from some ideal starting point.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Will the content actually sound like me?</h4>
+    <p>Yes — this is the most important part of the process. I spend significant time understanding your voice, your values, and your audience before writing anything. <strong>You'll review everything before it's published.</strong></p>
+  </div>
+  <div class="faq-item">
+    <h4>I'm a licensed counselor. Can you help me market ethically?</h4>
+    <p>Absolutely. I understand that counselors have specific ethical guidelines around marketing and client solicitation. <strong>Every piece of content is crafted to be professional, ethical, and aligned with your licensing standards.</strong></p>
+  </div>
+  <div class="faq-item">
+    <h4>What if I'm not sure which package is right for me?</h4>
+    <p>That's exactly what the free 15-minute audit is for. We'll look at where you are, where you want to go, and I'll give you an honest recommendation — even if that means starting with the smallest package.</p>
+  </div>
+  <div class="faq-item">
+    <h4>How long before I start seeing results?</h4>
+    <p>Consistency is the foundation of everything. Most clients start seeing meaningful engagement growth and lead inquiries within <strong>60–90 days of consistent content.</strong> This is a long game — but a worthy one.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-label" style="color: var(--clay);">Ready to be found?</div>
+  <h2>Your message is too<br>important to stay <em>hidden.</em></h2>
+  <p>Book a free 15-minute audit. No pressure, no pitch. Just an honest look at what's possible for your practice online.</p>
+  <a href="https://calendly.com/mervatomascopyandstrategy/15-minute-instagram-email-audit" target="_blank" class="btn-primary">Book Your Free Audit</a>
+  <p style="margin-top: 24px; font-size: 14px; font-weight: 300; color: rgba(250,247,242,0.4);">Prefer email? Reach out directly at <a href="mailto:mervatomascopyandstrategy@gmail.com" style="color: var(--clay); text-decoration: none;">mervatomascopyandstrategy@gmail.com</a></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 PurposePath Media &nbsp;·&nbsp; <a href="mailto:mervatomascopyandstrategy@gmail.com">mervatomascopyandstrategy@gmail.com</a> &nbsp;·&nbsp; <a href="purposepathmedia.com">purposepathmedia.com</a></p>
+  <p style="margin-top: 10px; font-size: 12px; color: rgba(250,247,242,0.2);">Prefer to reach out directly? Email Merva at <a href="mailto:mervatomascopyandstrategy@gmail.com">mervatomascopyandstrategy@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
